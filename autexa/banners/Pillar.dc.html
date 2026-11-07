@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Autexa side pillar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 500px; height: 1250px; box-sizing: border-box; background: #0E0F12; color: #F4F4F5; font-family: 'Space Grotesk', 'Cairo', sans-serif; display: flex; flex-direction: column; padding: 70px 50px 60px; gap: 40px;">
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="width: 80px; height: 8px; background: {{accent}};"></div>
+    <div style="font-size: 76px; font-weight: 700; letter-spacing: 4px; line-height: 1;">AUTEXA</div>
+  </div>
+
+  <div style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: center; gap: 24px;">
+    <div dir="rtl" style="font-family: 'Cairo', sans-serif; font-size: 78px; font-weight: 800; line-height: 1.25; text-align: right;">سيارتك القادمة<br>موجودة هنا</div>
+    <div style="font-size: 38px; font-weight: 500; line-height: 1.2; color: #C9CBD1;">Your next car<br>is right here.</div>
+    <div style="width: 400px; height: 4px; background: {{accent}};"></div>
+    <div dir="rtl" style="font-family: 'Cairo', sans-serif; font-size: 34px; font-weight: 600; color: {{accent}}; text-align: right;">اسأل عن عروض الشهر</div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 28px;">
+    <div style="width: 150px; height: 150px; flex-shrink: 0; box-sizing: border-box; border: 3px dashed #4A4E58; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 22px; color: #9CA0A8;">[QR CODE]</div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="font-size: 30px; letter-spacing: 2px;">autexa.ae</div>
+      <div style="font-size: 26px; color: #9CA0A8;">[YOUR PHONE]</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF6B2C","options":["#FF6B2C","#3FC1C9","#E8C468","#FFFFFF"]},"$preview":{"width":500,"height":1250}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#FF6B2C' };
+}
+}
+</script>
+</body>
+</html>

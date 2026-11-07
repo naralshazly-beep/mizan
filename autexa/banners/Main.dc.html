@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Autexa showroom</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FF6B2C}a:hover{color:#ff8c5a}
+</style>
+</helmet>
+<div style="width: 1600px; height: 900px; position: relative; overflow: hidden; background: #15171C; font-family: 'Space Grotesk', 'Cairo', sans-serif; color: #F4F4F5;">
+
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1600px; height: 14px; background: #0B0C0F;"></div>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 14px; width: 1600px; display: flex; justify-content: space-around;">
+    <div style="width: 90px; height: 6px; border-radius: 3px; background: #FFF4E0;"></div>
+    <div style="width: 90px; height: 6px; border-radius: 3px; background: #FFF4E0;"></div>
+    <div style="width: 90px; height: 6px; border-radius: 3px; background: #FFF4E0;"></div>
+    <div style="width: 90px; height: 6px; border-radius: 3px; background: #FFF4E0;"></div>
+    <div style="width: 90px; height: 6px; border-radius: 3px; background: #FFF4E0;"></div>
+  </div>
+
+  <div style="position: absolute; left: 140px; top: 48px; width: 1320px; height: 165px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.45);">
+    <div style="width: 2400px; height: 300px; transform: scale(0.55); transform-origin: 0 0;">
+      <dc-import name="ServicesStrip" accent="{{accent}}" hint-size="2400px,300px"></dc-import>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 190px; top: 250px; width: 1220px; height: 300px; display: flex; gap: 40px;">
+    <div style="width: 120px; height: 300px; overflow: hidden; flex-shrink: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.45);">
+      <div style="width: 500px; height: 1250px; transform: scale(0.24); transform-origin: 0 0;">
+        <dc-import name="Pillar" accent="{{accent}}" hint-size="500px,1250px"></dc-import>
+      </div>
+    </div>
+    <div style="width: 900px; height: 300px; overflow: hidden; flex-shrink: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.45);">
+      <div style="width: 1800px; height: 600px; transform: scale(0.5); transform-origin: 0 0;">
+        <dc-import name="BrandWall" accent="{{accent}}" hint-size="1800px,600px"></dc-import>
+      </div>
+    </div>
+    <div style="width: 120px; height: 300px; overflow: hidden; flex-shrink: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.45);">
+      <div style="width: 500px; height: 1250px; transform: scale(0.24); transform-origin: 0 0;">
+        <dc-import name="Pillar" accent="{{accent}}" hint-size="500px,1250px"></dc-import>
+      </div>
+    </div>
+  </div>
+
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 600px; width: 1600px; height: 300px; background: linear-gradient(180deg, #24262C 0%, #0D0E11 100%);"></div>
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 600px; width: 1600px; height: 3px; background: {{accent}}; opacity: 0.85;"></div>
+  <div aria-hidden="true" style="position: absolute; left: 400px; top: 800px; width: 800px; height: 40px; border-radius: 50%; background: rgba(0,0,0,0.55); filter: blur(14px);"></div>
+
+  <svg aria-hidden="true" viewBox="0 0 600 180" width="760" height="228" style="position: absolute; left: 420px; top: 590px;">
+    <path d="M20 132 L28 104 Q38 90 70 86 L168 78 Q210 42 262 36 L380 34 Q432 36 472 72 L540 84 Q576 90 586 112 L588 132 Z" fill="#2A2D35" stroke="#3A3E48" stroke-width="2"></path>
+    <path d="M190 78 Q222 50 262 45 L328 44 L328 78 Z" fill="#0F1115"></path>
+    <path d="M340 44 L380 44 Q420 47 448 76 L340 78 Z" fill="#0F1115"></path>
+    <path d="M40 110 L560 104" stroke="{{accent}}" stroke-width="3" fill="none"></path>
+    <circle cx="140" cy="134" r="32" fill="#0B0C0F"></circle>
+    <circle cx="140" cy="134" r="16" fill="#4A4E58"></circle>
+    <circle cx="470" cy="134" r="32" fill="#0B0C0F"></circle>
+    <circle cx="470" cy="134" r="16" fill="#4A4E58"></circle>
+  </svg>
+
+  <div style="position: absolute; left: 0; top: 862px; width: 1600px; text-align: center; font-size: 14px; letter-spacing: 3px; color: #9CA0A8;">AUTEXA SHOWROOM · MOCKUP</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF6B2C","options":["#FF6B2C","#3FC1C9","#E8C468","#FFFFFF"]},"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#FF6B2C' };
+}
+}
+</script>
+</body>
+</html>

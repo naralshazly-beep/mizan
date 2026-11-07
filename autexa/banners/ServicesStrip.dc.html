@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Autexa services frieze</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 2400px; height: 300px; box-sizing: border-box; background: #F4F4F5; color: #0E0F12; font-family: 'Space Grotesk', 'Cairo', sans-serif; display: flex; align-items: stretch;">
+  <div style="width: 420px; flex-shrink: 0; background: {{accent}}; color: #0E0F12; display: flex; flex-direction: column; justify-content: center; padding: 0 56px; gap: 6px;">
+    <div style="font-size: 76px; font-weight: 700; letter-spacing: 4px; line-height: 1;">AUTEXA</div>
+    <div style="font-size: 24px; letter-spacing: 6px; font-weight: 500;">AUTOMOTIVE</div>
+  </div>
+  <div style="flex: 1 1 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center;">
+    <div style="display: flex; align-items: center; gap: 28px; padding: 0 48px; border-right: 2px solid #D4D5D9;">
+      <svg aria-hidden="true" width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#0E0F12" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l1.5-5A2 2 0 016.4 9.5h11.2a2 2 0 011.9 1.5L21 16"></path><path d="M3 16h18v3H3z"></path><circle cx="7" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <div dir="rtl" style="font-family: 'Cairo', sans-serif; font-size: 44px; font-weight: 800; line-height: 1.2;">بيع السيارات</div>
+        <div style="font-size: 26px; color: #4A4E58;">Car Sales</div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 28px; padding: 0 48px; border-right: 2px solid #D4D5D9;">
+      <svg aria-hidden="true" width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#0E0F12" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path><path d="M7 15h4"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <div dir="rtl" style="font-family: 'Cairo', sans-serif; font-size: 44px; font-weight: 800; line-height: 1.2;">تمويل سهل</div>
+        <div style="font-size: 26px; color: #4A4E58;">Easy Financing</div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 28px; padding: 0 48px; border-right: 2px solid #D4D5D9;">
+      <svg aria-hidden="true" width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#0E0F12" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 005.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <div dir="rtl" style="font-family: 'Cairo', sans-serif; font-size: 44px; font-weight: 800; line-height: 1.2;">صيانة وخدمة</div>
+        <div style="font-size: 26px; color: #4A4E58;">Service &amp; Care</div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 28px; padding: 0 48px;">
+      <svg aria-hidden="true" width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#0E0F12" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <div dir="rtl" style="font-family: 'Cairo', sans-serif; font-size: 44px; font-weight: 800; line-height: 1.2;">ضمان موثوق</div>
+        <div style="font-size: 26px; color: #4A4E58;">Trusted Warranty</div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF6B2C","options":["#FF6B2C","#3FC1C9","#E8C468","#FFFFFF"]},"$preview":{"width":2400,"height":300}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#FF6B2C' };
+}
+}
+</script>
+</body>
+</html>

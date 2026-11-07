@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Autexa main wall</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1800px; height: 600px; box-sizing: border-box; position: relative; overflow: hidden; background: #0E0F12; color: #F4F4F5; font-family: 'Space Grotesk', 'Cairo', sans-serif; display: flex; align-items: center; padding: 0 110px; gap: 80px;">
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1800px; height: 14px; background: {{accent}};"></div>
+  <div aria-hidden="true" style="position: absolute; right: -120px; top: -40px; width: 900px; height: 700px; border-radius: 50%; border: 2px solid #23262E;"></div>
+  <div aria-hidden="true" style="position: absolute; right: -40px; top: 40px; width: 740px; height: 540px; border-radius: 50%; border: 2px solid #23262E;"></div>
+
+  <div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 22px; position: relative;">
+    <div style="font-size: 26px; letter-spacing: 10px; color: {{accent}}; font-weight: 500;">UAE · SHOWROOM</div>
+    <div style="font-size: 190px; line-height: 0.9; font-weight: 700; letter-spacing: 6px;">AUTEXA</div>
+    <div style="display: flex; align-items: center; gap: 28px;">
+      <div style="width: 120px; height: 6px; background: {{accent}};"></div>
+      <div style="font-size: 44px; font-weight: 500;">Drive what's next.</div>
+    </div>
+    <div dir="rtl" style="font-family: 'Cairo', sans-serif; font-size: 56px; font-weight: 800; text-align: left;">قُد المستقبل… من هنا</div>
+  </div>
+
+  <div style="width: 640px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 24px; position: relative;">
+    <svg role="img" aria-label="Car outline" viewBox="0 0 600 180" width="640" height="192">
+      <path d="M20 132 L28 104 Q38 90 70 86 L168 78 Q210 42 262 36 L380 34 Q432 36 472 72 L540 84 Q576 90 586 112 L588 132 Z" fill="none" stroke="{{accent}}" stroke-width="4" stroke-linejoin="round"></path>
+      <path d="M190 78 Q222 50 262 45 L328 44 L328 78 Z" fill="none" stroke="#F4F4F5" stroke-width="3"></path>
+      <path d="M340 44 L380 44 Q420 47 448 76 L340 78 Z" fill="none" stroke="#F4F4F5" stroke-width="3"></path>
+      <circle cx="140" cy="134" r="30" fill="#0E0F12" stroke="#F4F4F5" stroke-width="4"></circle>
+      <circle cx="470" cy="134" r="30" fill="#0E0F12" stroke="#F4F4F5" stroke-width="4"></circle>
+    </svg>
+    <div style="font-size: 34px; letter-spacing: 4px; color: #C9CBD1;">autexa.ae</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF6B2C","options":["#FF6B2C","#3FC1C9","#E8C468","#FFFFFF"]},"$preview":{"width":1800,"height":600}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#FF6B2C' };
+}
+}
+</script>
+</body>
+</html>
