@@ -7,7 +7,7 @@ type AppHeaderProps = {
   workspaces: WorkspaceSummary[];
   currentWorkspaceId: string;
   userId: string;
-  active: "dashboard" | "transactions" | "debts" | "trends";
+  active: "dashboard" | "transactions" | "debts" | "trends" | "assistant";
 };
 
 const LINK_BASE =
@@ -50,6 +50,12 @@ export function AppHeader({ workspaces, currentWorkspaceId, userId, active }: Ap
           className={`${LINK_BASE} ${active === "trends" ? "border-accent text-text" : "border-transparent text-text-muted hover:text-text"}`}
         >
           Trends
+        </Link>
+        <Link
+          href="/assistant"
+          className={`${LINK_BASE} ${active === "assistant" ? "border-accent text-text" : "border-transparent text-text-muted hover:text-text"}`}
+        >
+          Assistant
         </Link>
       </nav>
       <form action={logout} className="shrink-0">
