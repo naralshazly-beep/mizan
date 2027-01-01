@@ -15,7 +15,7 @@ export async function setTrendStatus(itemId: string, status: TrendStatus) {
     .update({ status, updated_at: new Date().toISOString() })
     .eq("id", itemId);
   if (error) return { error: error.message };
-  revalidatePath("/trends");
+  revalidatePath("/ops/trends");
   return { ok: true };
 }
 
@@ -31,6 +31,6 @@ export async function generateNow(): Promise<{ ok?: boolean; error?: string }> {
   } catch (error) {
     return { error: error instanceof Error ? error.message : "Generation failed." };
   }
-  revalidatePath("/trends");
+  revalidatePath("/ops/trends");
   return { ok: true };
 }
