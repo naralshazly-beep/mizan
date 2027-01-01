@@ -94,16 +94,18 @@ ${TREND_CATEGORIES.map((c) => `- ${c}`).join("\n")}
  * including ready-to-design carousel slides for each topic.
  */
 async function structure(client: Anthropic, date: string, notes: string): Promise<Report> {
-  const response = await client.beta.messages.parse({
-    model: TRENDS_MODEL,
-    max_tokens: 32000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    output_config: { effort: "low", format: betaZodOutputFormat(ReportSchema) },
-    messages: [
-      {
-        role: "user",
-        content: `هذه ملاحظات بحث ترندات يوم ${date}:
+  // Streamed: the SDK refuses non-streaming requests with a large max_tokens.
+  const response = await client.beta.messages
+    .stream({
+      model: TRENDS_MODEL,
+      max_tokens: 32000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      output_config: { effort: "low", format: betaZodOutputFormat(ReportSchema) },
+      messages: [
+        {
+          role: "user",
+          content: `هذه ملاحظات بحث ترندات يوم ${date}:
 
 <notes>
 ${notes}
@@ -116,9 +118,10 @@ ${notes}
 - slides: من 5 إلى 7 شرائح كاروسيل لإنستجرام (الأولى هوك، الأخيرة دعوة للتفاعل)، كل شريحة عنوان قصير ونص لا يتجاوز 25 كلمة.
 - hashtags: 4-8 هاشتاقات بدون مسافات.
 - sources: الروابط الموجودة في الملاحظات فقط، لا تخترع روابط.`,
-      },
-    ],
-  });
+        },
+      ],
+    })
+    .finalMessage();
 
   if (response.stop_reason === "refusal") {
     throw new Error("The model declined the structuring request.");
