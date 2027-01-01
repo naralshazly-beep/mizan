@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -12,6 +13,7 @@ import {
   type TrendReport,
   type TrendStatus,
 } from "@/lib/trends/types";
+import { buildCaption } from "@/lib/content/caption";
 import { generateNow, setTrendStatus } from "./actions";
 
 type Props = {
@@ -176,13 +178,7 @@ function TrendCard({ item }: { item: TrendItem }) {
   }
 
   async function copyCaption() {
-    const caption = [
-      item.hook,
-      "",
-      ...item.slides.map((s, i) => `${i + 1}. ${s.title} — ${s.body}`),
-      "",
-      item.hashtags.map((h) => `#${h}`).join(" "),
-    ].join("\n");
+    const caption = buildCaption(item);
     try {
       await navigator.clipboard.writeText(caption);
       setCopied(true);
@@ -226,13 +222,16 @@ function TrendCard({ item }: { item: TrendItem }) {
       <div className="flex flex-wrap gap-2">
         {item.status !== "scheduled" && item.status !== "published" && (
           <Button onClick={() => move("scheduled")} loading={pending} className="py-2">
-            ✓ اعتمد وأرسل للجدولة
+            ✓ اعتمد وصمّمه على Canva
           </Button>
         )}
-        {item.status === "scheduled" && (
-          <Button onClick={() => move("published")} loading={pending} className="py-2">
-            تم النشر
-          </Button>
+        {(item.status === "scheduled" || item.status === "published") && (
+          <Link
+            href="/ops/content"
+            className="rounded-control border border-accent/40 px-4 py-2 text-body font-semibold text-accent"
+          >
+            في المحتوى ←
+          </Link>
         )}
         <Button variant="secondary" onClick={copyCaption} className="py-2">
           {copied ? "تم النسخ ✓" : "انسخ الكابشن"}

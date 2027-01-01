@@ -28,7 +28,14 @@ export type TrendItem = {
   hashtags: string[];
   sources: TrendSource[];
   status: TrendStatus;
+  design_status: DesignStatus;
+  canva_edit_url: string | null;
+  design_error: string | null;
+  publish_on: string | null;
+  reel_script: string | null;
 };
+
+export type DesignStatus = "none" | "queued" | "ready" | "failed";
 
 export type TrendReport = {
   id: string;
