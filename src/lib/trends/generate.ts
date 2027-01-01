@@ -134,7 +134,8 @@ ${notes}
  * Replaces an existing report for the same date.
  */
 export async function generateDailyTrends(date = todayInReportZone()) {
-  const client = new Anthropic();
+  // Trim: a key pasted into the Vercel dashboard often carries stray whitespace.
+  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY?.trim() });
   const notes = await research(client, date);
   const report = await structure(client, date, notes);
 
