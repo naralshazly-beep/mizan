@@ -18,6 +18,7 @@ type Props = {
   report: TrendReport | null;
   reportDates: string[];
   items: TrendItem[];
+  initialStatus?: TrendStatus;
 };
 
 const STATUS_TONE: Record<TrendStatus, "default" | "success" | "danger" | "warning" | "neutral"> = {
@@ -38,9 +39,9 @@ const SENTIMENT_LABELS: Record<TrendItem["sentiment"], string> = {
 const CHIP =
   "shrink-0 rounded-pill border px-3 py-1.5 text-caption font-semibold transition-colors duration-150";
 
-export function TrendsClient({ report, reportDates, items }: Props) {
+export function TrendsClient({ report, reportDates, items, initialStatus }: Props) {
   const router = useRouter();
-  const [statusFilter, setStatusFilter] = useState<TrendStatus | "all">("all");
+  const [statusFilter, setStatusFilter] = useState<TrendStatus | "all">(initialStatus ?? "all");
   const [category, setCategory] = useState<string>("all");
   const [generating, startGenerating] = useTransition();
   const [generateError, setGenerateError] = useState<string | null>(null);
@@ -69,20 +70,17 @@ export function TrendsClient({ report, reportDates, items }: Props) {
   }
 
   return (
-    <main dir="rtl" lang="ar" className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 font-arabic sm:px-6">
+    <section className="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-page-title font-bold text-text">غرفة الأخبار والترندات</h1>
-          <p className="text-body text-text-muted">
-            تحليل يومي تلقائي لأهم ما يتفاعل معه الناس ويبحثون عنه، مع أفكار محتوى جاهزة.
-          </p>
-        </div>
+        <p className="text-body text-text-muted">
+          تحليل يومي لأهم ما يتفاعل معه الناس، مع أفكار محتوى جاهزة.
+        </p>
         <div className="flex items-center gap-2">
           {reportDates.length > 0 && (
             <select
               aria-label="تاريخ التقرير"
               value={report?.report_date ?? ""}
-              onChange={(e) => router.push(`/trends?date=${e.target.value}`)}
+              onChange={(e) => router.push(`/ops/trends?date=${e.target.value}`)}
               className="rounded-control border border-border bg-surface px-3 py-3 text-body text-text"
             >
               {reportDates.map((d) => (
@@ -160,7 +158,7 @@ export function TrendsClient({ report, reportDates, items }: Props) {
           </div>
         </>
       )}
-    </main>
+    </section>
   );
 }
 
@@ -195,7 +193,7 @@ function TrendCard({ item }: { item: TrendItem }) {
   }
 
   return (
-    <Card className="flex flex-col gap-4 p-4 sm:p-6">
+    <Card id={item.id} className="flex scroll-mt-4 flex-col gap-4 p-4 sm:p-6">
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="text-section-title font-bold text-text">{item.title}</h2>
         <Badge tone={STATUS_TONE[item.status]}>{STATUS_LABELS[item.status]}</Badge>
