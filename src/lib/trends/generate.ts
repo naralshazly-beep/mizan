@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@supabase/supabase-js";
 import { ITEMS_PER_DAY, TARGET_AUDIENCE, TREND_CATEGORIES, TRENDS_MODEL } from "./config";
 
 const ReportSchema = z.object({
@@ -138,22 +138,7 @@ export async function generateDailyTrends(date = todayInReportZone()) {
   const notes = await research(client, date);
   const report = await structure(client, date, notes);
 
-  const supabase = createAdminClient();
-
-  await supabase.from("trend_reports").delete().eq("report_date", date);
-
-  const { data: inserted, error: reportError } = await supabase
-    .from("trend_reports")
-    .insert({ report_date: date, overview: report.overview, model: TRENDS_MODEL })
-    .select("id")
-    .single();
-  if (reportError || !inserted) {
-    throw new Error(`Failed to save report: ${reportError?.message}`);
-  }
-
-  const rows = report.items.map((item, index) => ({
-    report_id: inserted.id,
-    position: index,
+  const items = report.items.map((item) => ({
     category: item.category,
     title: item.title,
     summary: item.summary,
@@ -168,8 +153,23 @@ export async function generateDailyTrends(date = todayInReportZone()) {
     sources: item.sources.filter((s) => /^https?:\/\//.test(s.url)),
   }));
 
-  const { error: itemsError } = await supabase.from("trend_items").insert(rows);
-  if (itemsError) throw new Error(`Failed to save items: ${itemsError.message}`);
+  // Saved through the save_trend_report() database function, which checks
+  // CRON_SECRET — so no service-role key is needed (migration 0006).
+  const secret = process.env.CRON_SECRET;
+  if (!secret) throw new Error("Missing CRON_SECRET.");
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    { auth: { persistSession: false } },
+  );
+  const { error } = await supabase.rpc("save_trend_report", {
+    p_secret: secret,
+    p_date: date,
+    p_overview: report.overview,
+    p_model: TRENDS_MODEL,
+    p_items: items,
+  });
+  if (error) throw new Error(`Failed to save report: ${error.message}`);
 
-  return { date, items: rows.length };
+  return { date, items: items.length };
 }
